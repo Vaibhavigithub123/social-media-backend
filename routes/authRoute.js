@@ -2,6 +2,10 @@
 const express = require("express");
 const router = express.Router();
 const isLoggedin = require("../middleware/isLoggedin");
+const { validateRequest } = require("../helpers/validateRequest");
+const userSchema = require("./userSchema");
+const { loginSchema } = require("./userSchema");
+
 
 const {
   getHome,
@@ -18,9 +22,9 @@ router.get("/login", getLogin);
 
 router.get("/logout", getLogout);
 
-router.post("/register", registerUser);
+router.post("/register",validateRequest(userSchema), registerUser);
 
-router.post("/login", loginUser);
+router.post("/login", validateRequest(loginSchema), loginUser);
 
 router.get("/profile", isLoggedin, getProfile);
 

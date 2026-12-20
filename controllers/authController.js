@@ -1,8 +1,11 @@
 //logic for register,login, logout
+
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const userModel = require("../models/user");
 const postModel = require("../models/post");
+const userSchema = require("../routes/userSchema");
+
 
 //home controller
 const getHome = (req, res) => {
@@ -18,6 +21,15 @@ const getLogin = (req, res) => {
 const registerUser = async (req, res) => {
   try {
     let { username, name, age, email, password } = req.body;
+
+    //zod validation for user registration
+    // const data = userSchema.safeParse({ username, name, age, email, password });
+
+    // if(!data.success){
+    //   return res.status(400).json({ message: "Invalid data", error: data.error });
+    // }
+
+    //user check
     let user = await userModel.findOne({ email });
     if (user) {
       return res.status(409).json({ message: "User already exist" });
